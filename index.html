@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aliaksei Mankouski — AI Agents, Automation & E-commerce</title>
+<meta name="description" content="Aliaksei Mankouski — AI agent builder, automation engineer and e-commerce coach. Based in Poznań, working worldwide.">
+<meta property="og:title" content="Aliaksei Mankouski — AI Agents & Automation">
+<meta property="og:description" content="I build AI agents and automations that do real work: outreach, onboarding, sales and content.">
+<meta property="og:url" content="https://mankouski.eu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e0e0c; --bg2:#161613; --line:#2a2a25; --text:#ecebe4; --muted:#9a998f;
+    --accent:#d4ff4f; --accent-ink:#0e0e0c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  .mono{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(14,14,12,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+  nav .logo{font-weight:600;text-decoration:none;letter-spacing:-.01em}
+  nav .logo span{color:var(--accent)}
+  nav ul{display:flex;gap:28px;list-style:none}
+  nav ul a{text-decoration:none;color:var(--muted);font-size:15px;transition:color .2s}
+  nav ul a:hover{color:var(--text)}
+  @media(max-width:700px){nav ul{display:none}}
+
+  /* hero */
+  .hero{padding:120px 0 96px;border-bottom:1px solid var(--line)}
+  .hero .tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:36px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:pulse 2s infinite}
+  @keyframes pulse{50%{opacity:.4}}
+  .hero h1{font-size:clamp(48px,8vw,104px);line-height:.98;letter-spacing:-.02em;max-width:15ch}
+  .hero h1 em{color:var(--accent);font-style:italic}
+  .hero p.lead{margin-top:36px;max-width:56ch;font-size:20px;color:var(--muted)}
+  .hero p.lead strong{color:var(--text);font-weight:500}
+  .cta{margin-top:44px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;transition:transform .15s,background .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:var(--accent);color:var(--accent-ink)}
+  .btn.ghost{border:1px solid var(--line)}
+  .btn.ghost:hover{background:var(--bg2)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+  .stats div{padding:32px 28px;border-right:1px solid var(--line)}
+  .stats div:last-child{border-right:0}
+  .stats b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:44px;line-height:1}
+  .stats span{color:var(--muted);font-size:14px}
+  @media(max-width:800px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+  section{padding:110px 0;border-bottom:1px solid var(--line)}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:56px;flex-wrap:wrap}
+  .head h2{font-size:clamp(38px,5vw,60px);line-height:1;letter-spacing:-.01em}
+  .head p{max-width:42ch;color:var(--muted)}
+
+  /* projects */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .card{background:var(--bg);padding:40px 36px;display:flex;flex-direction:column;gap:16px;transition:background .25s}
+  .card:hover{background:var(--bg2)}
+  .card.wide{grid-column:span 2}
+  .card .top{display:flex;justify-content:space-between;gap:12px}
+  .card h3{font-size:30px;line-height:1.1}
+  .card p{color:var(--muted);max-width:60ch}
+  .card ul{list-style:none;display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:15px}
+  .card ul li::before{content:"→ ";color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+  .chip{font-family:"JetBrains Mono",monospace;font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+  @media(max-width:800px){.grid{grid-template-columns:1fr}.card.wide{grid-column:auto}}
+
+  /* services */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .svc{border-top:1px solid var(--accent);padding-top:24px}
+  .svc .n{color:var(--accent)}
+  .svc h3{font-size:28px;margin:14px 0 10px;line-height:1.1}
+  .svc p{color:var(--muted);font-size:16px}
+  @media(max-width:800px){.services{grid-template-columns:1fr}}
+
+  /* stack */
+  .stack{display:grid;grid-template-columns:200px 1fr;gap:0}
+  .stack > div{padding:22px 0;border-top:1px solid var(--line)}
+  .stack .k{color:var(--muted)}
+  .stack .v{display:flex;flex-wrap:wrap;gap:8px}
+  @media(max-width:700px){.stack{grid-template-columns:1fr}.stack .v{border-top:0;padding-top:0}}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1.2fr 1fr;gap:64px}
+  .about p{font-size:19px;color:var(--muted);margin-bottom:18px}
+  .about p strong{color:var(--text);font-weight:500}
+  .facts{border:1px solid var(--line);border-radius:16px;padding:8px 28px}
+  .facts div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .facts div:last-child{border-bottom:0}
+  .facts dt{color:var(--muted)}
+  .facts dd{text-align:right}
+  @media(max-width:800px){.about{grid-template-columns:1fr}}
+
+  /* contact */
+  .contact{text-align:center;border-bottom:0}
+  .contact h2{font-size:clamp(48px,8vw,110px);line-height:.95;letter-spacing:-.02em}
+  .contact h2 em{color:var(--accent)}
+  .contact p{color:var(--muted);margin:28px auto 40px;max-width:48ch;font-size:19px}
+  .contact .cta{justify-content:center}
+  footer{border-top:1px solid var(--line);padding:28px 0}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.dot{animation:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">mankouski<span>.eu</span></a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="tag mono"><span class="dot"></span>Available for new projects · Poznań, PL — remote worldwide</div>
+    <h1 class="serif">I build AI agents that <em>do the work</em>, not just talk about it.</h1>
+    <p class="lead">Hi, I'm <strong>Aliaksei Mankouski</strong>, a project manager and automation builder. I design <strong>AI agents, sales bots and onboarding systems</strong> for agencies, e-commerce brands and education programs. I also coach new store owners as <strong>Coach Alex</strong> at AI Store Builder.</p>
+    <div class="cta">
+      <a href="#work" class="btn primary">See selected work</a>
+      <a href="#contact" class="btn ghost">Start a project</a>
+    </div>
+  </div>
+</header>
+
+<div class="stats wrap" style="padding:0;max-width:none">
+  <div><b>10+</b><span>AI agents &amp; automations shipped</span></div>
+  <div><b>4</b><span>markets: EU, UK, US, CIS</span></div>
+  <div><b>3</b><span>working languages: EN · PL · RU</span></div>
+  <div><b>24/7</b><span>AI content pipelines run</span></div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2 class="serif">Selected work</h2>
+      <p>Client names are left out on purpose. Happy to walk through any of these on a call.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card wide reveal">
+        <div class="top"><span class="mono">AI Store Builder · Coaching &amp; Ops</span><span class="mono">Ongoing</span></div>
+        <h3 class="serif">Student onboarding that runs itself</h3>
+        <p>At AI Store Builder, a Wix-based e-commerce education program, I coach students through store launch. I also built the systems around the calls, so no student slips through the cracks.</p>
+        <ul>
+          <li>Booking one Business Launch Call automatically schedules a series of group Q&amp;A sessions over the following weeks</li>
+          <li>A 7-email onboarding sequence split across Cal.com Workflows and Intercom</li>
+          <li>A booking site on Netlify with an inline Cal.com embed, plus a downloadable onboarding guide</li>
+          <li>Per-call KPI tracking and recorded sessions via Fathom</li>
+        </ul>
+        <div class="chips"><span class="chip">Cal.com</span><span class="chip">Intercom</span><span class="chip">Netlify</span><span class="chip">Slack</span><span class="chip">Fathom</span><span class="chip">Wix</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="top"><span class="mono">AI Agent · Sales</span><span class="mono">2026</span></div>
+        <h3 class="serif">LinkedIn outreach agent</h3>
+        <p>An agent that handles LinkedIn outreach end to end. It studies each lead's profile, writes a personalised message and offer, and opens the conversation, so the client only takes warm replies.</p>
+        <div class="chips"><span class="chip">LLM agents</span><span class="chip">Lead research</span><span class="chip">Personalisation</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="top"><span class="mono">AI Agent · Assistant</span><span class="mono">2026</span></div>
+        <h3 class="serif">Telegram AI assistant</h3>
+        <p>A Telegram agent built on Claude. It transcribes voice notes with Whisper, ingests meeting notes via Sembly webhooks, and answers from a vector-DB memory. Delivered with a full technical roadmap.</p>
+        <div class="chips"><span class="chip">Claude</span><span class="chip">Whisper</span><span class="chip">Vector DB</span><span class="chip">Webhooks</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="top"><span class="mono">Voice &amp; WhatsApp · B2B Sales</span><span class="mono">2026</span></div>
+        <h3 class="serif">Voice + WhatsApp sales bot</h3>
+        <p>A sales system for an industrial packaging supplier in Romania: an AI voice agent and a WhatsApp bot that qualify leads and log them to a CRM. We iterated through several architectures to reach a stable setup.</p>
+        <div class="chips"><span class="chip">Vapi</span><span class="chip">Meta Graph API</span><span class="chip">n8n</span><span class="chip">Airtable</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="top"><span class="mono">AI Content · Production</span><span class="mono">2025–26</span></div>
+        <h3 class="serif">AI avatars &amp; content pipelines</h3>
+        <p>Virtual bloggers and AI avatars, including replacing a live creator with an AI version. Also always-on content pipelines, AI product photo and video, and kids' animated YouTube channels for the US audience.</p>
+        <div class="chips"><span class="chip">AI video</span><span class="chip">AI avatars</span><span class="chip">Localisation</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="top"><span class="mono">E-commerce · CRO</span><span class="mono">Agency</span></div>
+        <h3 class="serif">Checkout &amp; conversion audits</h3>
+        <p>I ran a Shopify checkout optimisation for a UK furniture retailer and delivered it with a formal client report. I also contributed to a CRO audit for a luxury car-rental brand and an SEO project for a Polish healthcare site.</p>
+        <div class="chips"><span class="chip">Shopify</span><span class="chip">CRO</span><span class="chip">SEO</span><span class="chip">Reporting</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="top"><span class="mono">Content Systems · B2B</span><span class="mono">2025</span></div>
+        <h3 class="serif">LinkedIn content engine for a GTM consultant</h3>
+        <p>A repeatable content system and a library of visual post assets for a go-to-market consultant targeting the US market.</p>
+        <div class="chips"><span class="chip">LinkedIn</span><span class="chip">Design</span><span class="chip">Content ops</span></div>
+      </article>
+
+      <article class="card wide reveal">
+        <div class="top"><span class="mono">R&amp;D · Product validation</span><span class="mono">Now</span></div>
+        <h3 class="serif">Testing US-proven AI products in Europe</h3>
+        <p>With my agency partner, I validate AI product ideas that already work in the US. Each one is tested with cold outreach in EU and CIS markets before any code is written. Current tests: a render bot for pool and garden installers, AI candidate screening for recruiting agencies, and photo-to-listing for Vinted, Allegro and OLX sellers.</p>
+        <div class="chips"><span class="chip">Validation</span><span class="chip">Cold outreach</span><span class="chip">AI products</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2 class="serif">What I can build for you</h2>
+      <p>From a single automation to a full AI-powered workflow, scoped, built and handed over with documentation.</p>
+    </div>
+    <div class="services">
+      <div class="svc reveal"><span class="mono n">01</span><h3 class="serif">AI agents</h3><p>Outreach, support and internal assistants on Telegram, WhatsApp, LinkedIn or voice, connected to your CRM and your data.</p></div>
+      <div class="svc reveal"><span class="mono n">02</span><h3 class="serif">Automation &amp; onboarding</h3><p>Booking flows, email sequences and Slack alerts across n8n, Cal.com, Intercom and Airtable, so routine work happens on its own.</p></div>
+      <div class="svc reveal"><span class="mono n">03</span><h3 class="serif">AI content &amp; e-commerce</h3><p>AI product visuals, avatars and content pipelines, plus store setup, CRO audits and coaching for new store owners.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="head reveal"><h2 class="serif">Toolkit</h2></div>
+    <div class="stack reveal">
+      <div class="k mono">AI</div><div class="v"><span class="chip">Claude</span><span class="chip">OpenAI</span><span class="chip">Whisper</span><span class="chip">Vapi</span><span class="chip">Vector DBs</span></div>
+      <div class="k mono">Automation</div><div class="v"><span class="chip">n8n</span><span class="chip">Airtable</span><span class="chip">Meta Graph API</span><span class="chip">Webhooks</span></div>
+      <div class="k mono">Ops &amp; CX</div><div class="v"><span class="chip">Cal.com</span><span class="chip">Calendly</span><span class="chip">Intercom</span><span class="chip">Fathom</span><span class="chip">Slack</span></div>
+      <div class="k mono">Web</div><div class="v"><span class="chip">Wix</span><span class="chip">Shopify</span><span class="chip">Base44</span><span class="chip">Elementor</span><span class="chip">Netlify</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="reveal">
+      <div class="head" style="margin-bottom:32px"><h2 class="serif">About</h2></div>
+      <p>I'm originally from <strong>Belarus</strong> and now based in <strong>Poznań, Poland</strong>. I work as a project manager at a digital agency, handling web development, client communication and team onboarding, and I coach at <strong>AI Store Builder</strong>.</p>
+      <p>I'm also part of <strong>TNL</strong>, a producer centre building AI-avatar and UGC products. Alongside that, I'm completing a master's degree at <strong>WSB Merito</strong>, focused on IT service management.</p>
+      <p>My approach is simple: start with the business result, prove it with the cheapest possible test, then automate it properly.</p>
+    </div>
+    <dl class="facts reveal">
+      <div><dt>Based in</dt><dd>Poznań, Poland</dd></div>
+      <div><dt>Works</dt><dd>Remote, worldwide</dd></div>
+      <div><dt>Languages</dt><dd>English · Polski · Русский</dd></div>
+      <div><dt>Role</dt><dd>PM · AI &amp; automation builder</dd></div>
+      <div><dt>Coaching</dt><dd>AI Store Builder</dd></div>
+      <div><dt>Education</dt><dd>WSB Merito Poznań (MSc)</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap reveal">
+    <span class="mono">Let's talk</span>
+    <h2 class="serif" style="margin-top:20px">Got a process that <em>should run itself?</em></h2>
+    <p>Tell me what eats your team's time. I'll come back with an agent or automation plan within 48 hours.</p>
+    <div class="cta">
+      <a href="mailto:hello@mankouski.eu" class="btn primary">hello@mankouski.eu</a>
+      <a href="https://www.linkedin.com/" class="btn ghost" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap mono">
+    <span>© <span id="y"></span> Aliaksei Mankouski</span>
+    <span>Poznań · Remote</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
